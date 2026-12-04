@@ -46,6 +46,10 @@ Browser (HTML/CSS/vanilla JS, Chart.js)
 - Member: CRUD workouts and goals; inspect weekly/monthly summaries, training mix, activity rings, heatmap, and recommendations; join/leave challenges and view leaders; submit tips/plans; update profile and password.
 - Administrator: create/edit/delete users and roles; approve/reject content; edit key-value settings; inspect KPI charts and a five-second-polled activity feed.
 
+## Public landing page
+
+Unauthenticated visitors can open `/` to learn about the tracker and its supported features. The page links to the existing `/auth/register` and `/auth/login` routes; signed-in users continue to be redirected to their role-specific dashboard. Its dashboard graphic is explicitly labeled illustrative sample data and is not connected to a member account.
+
 ## Requirements
 
 - JDK 17
@@ -73,7 +77,7 @@ Browser (HTML/CSS/vanilla JS, Chart.js)
    mvn clean package
    ```
 
-4. Copy `target/fitness-tracker.war` to Tomcat's `webapps` directory and start Tomcat. Visit `http://localhost:8080/fitness-tracker/`.
+4. Copy `target/fitness-tracker.war` to Tomcat's `webapps` directory and start Tomcat. Visit `http://localhost:8080/fitness-tracker/` for the public landing page, then use **Get started** or **Sign in** to continue through the existing authentication flow.
 
 5. Demo access:
 
