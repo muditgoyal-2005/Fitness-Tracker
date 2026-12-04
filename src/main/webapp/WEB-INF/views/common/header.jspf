@@ -4,32 +4,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111412"><title><c:out value="${pageTitle}" default="Pulse / Athlete HUD" /></title>
+  <meta name="theme-color" content="#f8fafc"><title><c:out value="${pageTitle}" default="Pulse / Athlete HUD" /></title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/base.css">
   <c:choose><c:when test="${sessionScope.user.role == 'ADMIN'}"><link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin.css"></c:when><c:otherwise><link rel="stylesheet" href="${pageContext.request.contextPath}/css/user.css"></c:otherwise></c:choose>
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="app-shell">
+<body class="app-shell" data-theme="light">
 <div class="app-frame">
   <aside class="side-nav" aria-label="Main navigation">
     <a class="brand-mark" href="${pageContext.request.contextPath}/dashboard" aria-label="Pulse dashboard"><span class="brand-icon">P</span><span>PULSE<span class="brand-slash"> / </span>HUD</span></a>
     <div class="nav-label">WORKSPACE</div>
     <c:choose>
       <c:when test="${sessionScope.user.role == 'ADMIN'}">
-        <a class="nav-link" href="${pageContext.request.contextPath}/admin/dashboard"><i data-lucide="layout-dashboard"></i>Overview</a>
-        <a class="nav-link" href="${pageContext.request.contextPath}/admin/users"><i data-lucide="users"></i>Members</a>
-        <a class="nav-link" href="${pageContext.request.contextPath}/admin/content"><i data-lucide="inbox"></i>Review queue</a>
-        <a class="nav-link" href="${pageContext.request.contextPath}/admin/settings"><i data-lucide="sliders-horizontal"></i>System</a>
+        <a class="nav-link${pageContext.request.servletPath == '/admin/dashboard' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/dashboard"><i data-lucide="layout-dashboard"></i>Overview</a>
+        <a class="nav-link${pageContext.request.servletPath == '/admin/users' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/users"><i data-lucide="users"></i>Members</a>
+        <a class="nav-link${pageContext.request.servletPath == '/admin/content' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/content"><i data-lucide="inbox"></i>Review queue</a>
+        <a class="nav-link${pageContext.request.servletPath == '/admin/settings' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/settings"><i data-lucide="sliders-horizontal"></i>System</a>
       </c:when>
       <c:otherwise>
-        <a class="nav-link" href="${pageContext.request.contextPath}/dashboard"><i data-lucide="layout-dashboard"></i>Today</a>
-        <a class="nav-link" href="${pageContext.request.contextPath}/workouts"><i data-lucide="activity"></i>Workouts</a>
-        <a class="nav-link" href="${pageContext.request.contextPath}/goals"><i data-lucide="target"></i>Goals</a>
-        <a class="nav-link" href="${pageContext.request.contextPath}/challenges"><i data-lucide="trophy"></i>Challenges</a>
-        <a class="nav-link" href="${pageContext.request.contextPath}/content"><i data-lucide="notebook-pen"></i>Community</a>
-        <a class="nav-link" href="${pageContext.request.contextPath}/profile"><i data-lucide="user-round"></i>Profile</a>
+        <a class="nav-link${pageContext.request.servletPath == '/dashboard' ? ' active' : ''}" href="${pageContext.request.contextPath}/dashboard"><i data-lucide="layout-dashboard"></i>Today</a>
+        <a class="nav-link${pageContext.request.servletPath == '/workouts' ? ' active' : ''}" href="${pageContext.request.contextPath}/workouts"><i data-lucide="activity"></i>Workouts</a>
+        <a class="nav-link${pageContext.request.servletPath == '/goals' ? ' active' : ''}" href="${pageContext.request.contextPath}/goals"><i data-lucide="target"></i>Goals</a>
+        <a class="nav-link${pageContext.request.servletPath == '/challenges' ? ' active' : ''}" href="${pageContext.request.contextPath}/challenges"><i data-lucide="trophy"></i>Challenges</a>
+        <a class="nav-link${pageContext.request.servletPath == '/content' ? ' active' : ''}" href="${pageContext.request.contextPath}/content"><i data-lucide="notebook-pen"></i>Community</a>
+        <a class="nav-link${pageContext.request.servletPath == '/profile' ? ' active' : ''}" href="${pageContext.request.contextPath}/profile"><i data-lucide="user-round"></i>Profile</a>
       </c:otherwise>
     </c:choose>
     <div class="nav-bottom"><span class="status-dot"></span> SYSTEM ONLINE <span class="nav-version">v1.0</span></div>

@@ -4,13 +4,12 @@
   onReady(() => {
     const body = document.body;
     const savedTheme = localStorage.getItem('pulse-theme');
-    if (savedTheme) body.dataset.theme = savedTheme;
+    body.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
 
     const themeToggle = document.getElementById('themeToggle');
     themeToggle?.addEventListener('click', () => {
-      const theme = body.dataset.theme === 'light' ? 'dark' : 'light';
-      if (theme === 'dark') delete body.dataset.theme;
-      else body.dataset.theme = theme;
+      const theme = body.dataset.theme === 'dark' ? 'light' : 'dark';
+      body.dataset.theme = theme;
       localStorage.setItem('pulse-theme', theme);
     });
 
