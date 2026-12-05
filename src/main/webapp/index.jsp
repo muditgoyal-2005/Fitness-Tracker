@@ -14,24 +14,30 @@
   <title>PULSE / Athlete HUD - Your training, in signal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/base.css">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/landing.css">
 </head>
 <body class="landing-page">
   <a class="landing-skip-link" href="#main">Skip to content</a>
-  <header class="landing-header" id="top">
-    <a class="landing-brand" href="${pageContext.request.contextPath}/" aria-label="PULSE Athlete HUD home">
-      <span class="landing-brand-mark" aria-hidden="true">P</span>
-      <span class="landing-brand-name">PULSE <small>/ ATHLETE HUD</small></span>
-    </a>
-    <nav class="landing-nav" aria-label="Main navigation">
-      <a class="landing-section-link" href="#features">Features</a>
-      <a class="landing-section-link" href="#how-it-works">How it works</a>
-      <a class="landing-signin" href="${pageContext.request.contextPath}/auth/login">Sign in</a>
-      <a class="landing-button landing-button-primary landing-nav-cta" href="${pageContext.request.contextPath}/auth/register">Get started <span aria-hidden="true">&rarr;</span></a>
+  <div class="landing-header-wrap">
+    <header class="landing-header" id="top">
+      <a class="landing-brand" href="${pageContext.request.contextPath}/" aria-label="PULSE Athlete HUD home">
+        <span class="landing-brand-mark" aria-hidden="true">P</span>
+        <span class="landing-brand-name">PULSE <small>/ ATHLETE HUD</small></span>
+      </a>
+      <nav class="landing-nav" aria-label="Main navigation">
+        <a class="landing-section-link" href="#features">Features</a>
+        <a class="landing-section-link" href="#how-it-works">How it works</a>
+        <a class="landing-signin" href="${pageContext.request.contextPath}/auth/login">Sign in</a>
+        <a class="landing-button landing-button-primary landing-nav-cta" href="${pageContext.request.contextPath}/auth/register">Get started <span aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </header>
+    <nav class="landing-mobile-subnav" aria-label="Page sections">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
     </nav>
-  </header>
+  </div>
 
   <main id="main">
     <section class="landing-hero" aria-labelledby="hero-title">
@@ -55,7 +61,7 @@
             </div>
             <span class="landing-sample-badge">SAMPLE PREVIEW</span>
           </div>
-          <p class="landing-sample-note">Illustrative sample data - not live user statistics.</p>
+          <p class="landing-sample-note">Illustrative sample data — not live user statistics.</p>
 
           <div class="landing-preview-summary">
             <div class="landing-ring-wrap" role="img" aria-label="Illustrative activity progress rings">
@@ -84,7 +90,7 @@
             <div class="landing-chart-days" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
           </div>
         </article>
-        <div class="landing-preview-caption"><span class="landing-caption-dot" aria-hidden="true"></span> A glimpse of your personal dashboard</div>
+        <div class="landing-preview-caption"><span class="landing-caption-dot" aria-hidden="true"></span> Illustrative preview of your personal dashboard</div>
       </div>
     </section>
 
