@@ -6,3 +6,4 @@ public enum Intensity {
     Intensity(double metMultiplier) { this.metMultiplier = metMultiplier; }
     public double getMetMultiplier() { return metMultiplier; }
 }
+//changes
