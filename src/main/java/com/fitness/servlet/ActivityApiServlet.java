@@ -19,3 +19,4 @@ public class ActivityApiServlet extends BaseServlet {
         response.getWriter().write(gson.toJson(items));
     }
 }
+//---------------------------------------------------------------------------------------------------------------------------------------
